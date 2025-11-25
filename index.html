@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<link rel="stylesheet" href="project2.css">
+	<meta charset="utf-8">
+	<title>Wonderful Store</title>
+	<script src="project2.js"></script>
+</head>
+
+<body>
+	<header>
+		<div id="head_logo">
+			<img src="data/logo.png">
+		</div>
+		<nav id="head_nav">
+			<span data-id="home">Home</span> |
+			<span data-id="womens">Women</span> |
+			<span data-id="mens">Men</span> |
+			<span data-id="browse">Browse</span> |
+			<span data-id="about">About</span>
+		</nav>
+		<div id="head_cart">Cart <div id="head_cart_count" class="hidden">0</div></div>
+	</header>
+	
+	<main>
+	</main>
+	
+	<footer>
+		<a href="https://github.com/iblac142/">Our Github</a></br>
+		&#169; 2025 COMP3612. All lefts reversed.
+	</footer>
+
+	<template id="temp_home">
+		<section id="home">
+			<h1>Wonderful&nbsp;Store</h1>
+			<h2>Human&nbsp;Clothes&nbsp;for&nbsp;Human&nbsp;Beings</h2>
+			<div id="home_desc">All of our shirts have no more than two sleeves, and our pants are a noun and not a verb.</div>
+		</section>
+	</template>
+	
+	<template id="temp_gender">
+		<section id="gender">
+			<div id="image_banner">
+				<h1></h1>
+				<div></div>
+			</div>
+			<div id="cat_gal"></div>
+		</section>
+	</template>
+	
+	<template id="temp_gender_item">
+		<div class="cat_gal_item">
+			<img />
+			<p></p>
+		</div>
+	</template>
+	
+	<template id="temp_browse">
+		<section id="browse">
+			<div id="browse_bar">
+				<h2>Gender</h2>
+					<ul id="bar_gender">
+						<li data-name="gender" data-id="womens">Female</li>
+						<li data-name="gender" data-id="mens">Male</li>
+					</ul>
+				<h2>Category</h2>
+					<ul id="bar_category"></ul>
+				<h2>Size</h2>
+					<ul id="bar_size">
+						<li data-name="size" data-id="XS">Extra Small</li>
+						<li data-name="size" data-id="S">Small</li>
+						<li data-name="size" data-id="M">Medium</li>
+						<li data-name="size" data-id="L">Large</li>
+						<li data-name="size" data-id="XL">Extra Large</li>
+					</ul>
+				<h2>Color</h2>
+					<ul id="bar_color"></ul>
+			</div>
+			<div id="browse_items">
+				<div id="browse_sort">
+				<h3>Results</h3>
+					<label>Sort:</label>
+					<select name="sort">
+						<option value="most">Most Purchased</option>
+						<option value="az">Alphabetical</option>
+						<option value="cost_asc">Cheapest First</option>
+						<option value="cost_dec">Most Expensive First</option>
+					</select>
+				</div>
+				<div id="browse_filters">
+				</div>
+				<div id="browse_results">
+				</div>
+			</div>
+		</section>
+	</template>
+	
+	<template id="temp_browse_filter">
+		<div class="browse_filter"><div>
+	</template>
+	
+	<template id="temp_browse_result">
+		<div class="browse_result">
+			<img class="browse_result_img" />
+			<div>
+				<div class="browse_result_name"></div>
+				<div class="browse_result_price price"></div>
+			</div>
+			<div class="browse_result_atc">+ Add to Cart</div>
+		</div>
+	</template>
+	
+	<template id="temp_single">
+		<section id="single">
+			<div id="single_breadcrumbs"></div>
+			<div id="single_product">
+				<div id="single_images">
+					<img id="big">
+					<div id="small">
+						<img id="small1">
+						<img id="small2">
+					</div>
+				</div>
+				<div id="single_desc">
+					<h1 id="single_name"></h1>
+					<h2 class="price"></h2>
+					<p></p>
+					<h3 class="material">Material: </h3>
+					<form id="single_form" method="get" action="#">
+						<h3 class="quantity">Quantity: </h3>
+						<input id="quantity_choice" type="number" name="quantity" min="0"/>
+						<h3 class="option_label">Sizes: </h3>
+						<div id="single_sizes"></div>
+						<h3 class="option_label">Colors: </h3>
+						<div id="single_colors"></div>
+						<button id="atc">Add to Cart</button>
+					</form>
+				</div>
+			</div>
+			<h2 id="related_heading">Related Products</h2>
+			<div id="single_related"></div>
+		</section>
+	</template>
+	
+	<template id="temp_single_size">
+		<label><input type="radio" name="size"><span></span></label>
+	</template>
+	
+	<template id="temp_single_color">
+		<label><input type="radio" name="color"><span></span></label>
+	</template>
+	
+	<template id="temp_cart">
+		<section id="cart">
+			<div>
+				<h2>Your Cart</h2>
+				<table id="cart_table">
+				</table>
+			</div>
+			<div>
+				<h2>Payment</h2>
+				<form id="cart_form" method="get" action="#">
+					<div id="cart_shipping">
+						<h3>Shipping</h3>
+						<select id="ship_speed" name="ship_speed">
+							<option value="0">Standard</option>
+							<option value="1">Express</option>
+							<option value="2">Priority</option>
+						</select>
+						<select id="ship_loc" name="ship_loc">
+							<option value="0">Canada</option>
+							<option value="1">United States</option>
+							<option value="2">International</option>
+						</select>
+					</div>
+					<div id="cart_summary">
+						<h3>Summary</h3>
+						<table id="cart_summary_table">
+							<tr>
+								<td>Merchandise</td>
+								<td id="cart_summary_merch"></td>
+							</tr>
+							<tr>
+								<td>Shipping</td>
+								<td id="cart_summary_ship"></td>
+							</tr>
+							<tr>
+								<td>Tax</td>
+								<td id="cart_summary_tax"></td>
+							</tr>
+							<tr>
+									<td>Total</td>
+									<td id="cart_summary_total"></td>
+							</tr>
+						</table>
+					<button id="checkout">Checkout</button>
+					</div>
+				</form>
+			</div>
+		</section>
+	</template>
+	
+	<template id="temp_cart_header">
+		<tr>
+			<th></th>
+			<th>Item</th>
+			<th>Color</th>
+			<th>Size</th>
+			<th>Price</th>
+			<th>Quantity</th>
+			<th>Subtotal</th>
+		</tr>
+	</template>
+	<template id="temp_cart_row">
+		<tr>
+			<td><div class="cart_remove">X</div></td>
+			<td class="cart_item">
+				<img>
+				<p></p>
+			</td>
+			<td class="cart_color"><div></div></td>
+			<td class="cart_size"></td>
+			<td class="cart_price"></td>
+			<td class="cart_quantity"></td>
+			<td class="cart_subtotal"></td>
+		</tr>
+	</template>
+	
+	<div id="snackbar" class="hidden"></div>
+	
+	<dialog id="about" class="hidden">
+		<div id="about_contents">
+			<div>
+			<h1>About our Wonderful Store</h1>
+			<p>Here at Wonderful Store, we love products.
+			Our products are fully built from HTML and JS first before being lovingly painted with CSS.
+			Our founder and only member, Iain Black, does not have any fun facts.
+			All images were created using Google Drawings.
+			The category images use emojis.
+			Our github page can be found <a href="https://github.com/iblac142/">here</a>.</p>
+			</div>
+			<button class="dialog_close">X</button>
+		</div>
+	</dialog>
+</body>
+
+</html>
