@@ -397,7 +397,7 @@ document.addEventListener("DOMContentLoaded", () => {
 				checkout.disabled = true;
 			}
 			
-			if (merchCost < 500) {
+			if (merchCost < 500 && merchCost > 0) {
 				shipCost = shippingCosts[shipSpeed.value][shipLoc.value]
 			}
 			
@@ -626,4 +626,5 @@ document.addEventListener("DOMContentLoaded", () => {
 	}
 	
 	
+
 })
